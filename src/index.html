@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+		<title>Motorola Earbuds Hub</title>
+		<link rel="stylesheet" href="./css/main.css" />
+	</head>
+	<body>
+		<div class="app-viewport">
+			<!-- Sticky Top Header & Nav Area -->
+			<div class="sticky-header-wrapper">
+				<!-- Header -->
+				<header class="sticky-header">
+					<div class="nav-brand">
+						<span class="brand-title">Moto Buds Hub</span>
+					</div>
+					<!-- Controls Container (Responsive Next-Row Shift) -->
+					<div class="header-controls-container" id="headerControlsContainer">
+						<!-- Auto-Sync Toggle Control -->
+						<div class="header-sync-toggle-wrap" id="autoSyncContainer" title="Toggle Auto-Sync Polling">
+							<span class="sync-status-dot active" id="autoSyncDot"></span>
+							<span class="header-sync-label">Auto Sync</span>
+							<div class="toggle-switch compact active" id="autoSyncToggle" role="switch" aria-checked="true">
+								<div class="toggle-thumb"></div>
+							</div>
+						</div>
+
+						<!-- Manual Sync Button -->
+						<button class="header-action-btn" id="headerRefreshBtn" title="Sync now / Refresh">
+							<span>🔄</span>
+							<span class="header-action-btn-label">Sync</span>
+						</button>
+
+						<!-- Theme Switcher (Dark, Light, Auto) -->
+						<div class="theme-switch-group" id="themeSwitchGroup">
+							<button class="theme-btn active" data-theme="dark" title="Dark Theme">🌙 Dark</button>
+							<button class="theme-btn" data-theme="light" title="Light Theme">☀️ Light</button>
+							<button class="theme-btn" data-theme="auto" title="System Theme">💻 Auto</button>
+						</div>
+					</div>
+				</header>
+
+				<!-- Quick Jump Bookmark Navigation -->
+				<nav class="quick-nav-bar" id="quickNavBar">
+					<button class="nav-pill-btn active" data-target="home-section">Home</button>
+					<button class="nav-pill-btn" data-target="noise-control-section">Noise Control</button>
+					<button class="nav-pill-btn" data-target="sound-section">Sound</button>
+					<button class="nav-pill-btn" data-target="equaliser-section">Equaliser</button>
+					<button class="nav-pill-btn" data-target="gestures-section">Gestures</button>
+					<button class="nav-pill-btn" data-target="ring-section">Ring</button>
+					<button class="nav-pill-btn" data-target="fit-section">Fit test</button>
+					<button class="nav-pill-btn" data-target="logs-section">Logs</button>
+				</nav>
+			</div>
+
+			<!-- Main Dashboard Layout Container -->
+			<main class="app-dashboard-container">
+				<!-- 1. Left Sidebar: Home Section -->
+				<section id="home-section" class="app-section hero-section">
+				<div class="earbuds-case-visual">
+					<img src="./assets/top.webp" alt="../assets/top.webp" class="my-image">
+				</div>
+				<h2 class="device-name-row" id="deviceNameLabel">Connecting…</h2>
+				<div class="battery-badge-row">
+					<span id="connectionStatusBadge">⚡ BT Connected</span>
+					<span>L: <strong id="batteryLeftLabel">--</strong></span>
+					<span>R: <strong id="batteryRightLabel">--</strong></span>
+					<span>Case: <strong id="batteryCaseLabel">--</strong></span>
+				</div>
+
+				<!-- Firmware Version Item -->
+				<div class="list-card">
+					<div class="list-card-content">
+						<h4>Firmware version</h4>
+						<p id="firmwareVersionLabel">v4110 (XT2443-1)</p>
+					</div>
+				</div>
+
+				<!-- Process Logs Component -->
+				<div id="logs-section" class="logs-card">
+					<div class="logs-header-row">
+						<div class="logs-title-group">
+							<h3 class="section-heading" style="margin-bottom: 0;">Process Logs</h3>
+							<span class="logs-count-badge" id="logsCountBadge">0</span>
+						</div>
+						<div class="logs-actions-toolbar">
+							<button class="logs-action-btn" id="copyLogsBtn" title="Copy all logs to clipboard">
+								<span>📋</span>
+								<span>Copy</span>
+							</button>
+							<button class="logs-action-btn" id="clearLogsBtn" title="Clear logs">
+								<span>🗑️</span>
+								<span>Clear</span>
+							</button>
+							<button class="logs-action-btn logs-collapse-toggle-btn" id="collapseLogsBtn" title="Expand / Collapse logs">
+								<span id="collapseLogsIcon">▼</span>
+							</button>
+						</div>
+					</div>
+
+					<!-- Collapsible Content Wrapper -->
+					<div class="logs-collapsible-body" id="logsCollapsibleBody">
+						<!-- Filter Pills Bar -->
+						<div class="logs-filter-bar" id="logsFilterBar">
+							<button class="logs-filter-pill active" data-level="all">All <span class="logs-filter-count" id="countAll">0</span></button>
+							<button class="logs-filter-pill" data-level="info">Info <span class="logs-filter-count" id="countInfo">0</span></button>
+							<button class="logs-filter-pill" data-level="warn">Warn <span class="logs-filter-count" id="countWarn">0</span></button>
+							<button class="logs-filter-pill" data-level="error">Error <span class="logs-filter-count" id="countError">0</span></button>
+						</div>
+
+						<!-- Logs Terminal Output Area -->
+						<div class="logs-terminal-viewport" id="logsTerminalViewport">
+							<div class="logs-empty-state" id="logsEmptyState">No log entries recorded yet.</div>
+							<div class="logs-stream-list" id="logsStreamList"></div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Right Column Multi-Tile Cards -->
+			<div class="dashboard-cards-column">
+				<!-- 2. Noise Control Section -->
+				<section id="noise-control-section" class="app-section section-disabled">
+					<h3 class="section-heading">Noise Control</h3>
+
+					<!-- Noise Control Selection -->
+					<div class="noise-control-container">
+						<div class="noise-pill-switch" id="noisePillGroup">
+							<div class="noise-pill-slider" id="noisePillSlider"></div>
+							<button class="noise-opt" data-mode="off">Off</button>
+							<button class="noise-opt" data-mode="transparency">Ambient</button>
+							<button class="noise-opt" data-mode="adaptive">Adaptive</button>
+							<button class="noise-opt" data-mode="anc">ANC</button>
+						</div>
+						<p id="noise-control-message" class="control-feedback" role="status" aria-live="polite" hidden></p>
+					</div>
+
+					<!-- Adaptive Hearing Card (Only shown when Adaptive mode is selected) -->
+					<div class="list-card adaptive-card" id="adaptiveHearingCard" hidden>
+						<div class="adaptive-icon-badge">
+							<div class="adaptive-icon-inner">
+								<span>✨</span>
+							</div>
+						</div>
+						<div class="list-card-content">
+							<h4>Adaptive hearing</h4>
+							<p>Customise active noise cancellation to fit your environment</p>
+						</div>
+						<div class="toggle-switch active" id="adaptiveHearingToggle" data-toggle="adaptiveHearing">
+							<div class="toggle-thumb"></div>
+						</div>
+					</div>
+
+					<!-- Dual Connection Toggle Item -->
+					<div class="list-card">
+						<div class="list-card-content">
+							<h4>Dual connection</h4>
+							<p>Allows you to connect to a second device</p>
+						</div>
+						<div class="toggle-switch active" data-toggle="dualConnection">
+							<div class="toggle-thumb"></div>
+						</div>
+					</div>
+
+					<!-- In-ear Detection Toggle Item -->
+					<div class="list-card">
+						<div class="list-card-content">
+							<h4>In-ear detection</h4>
+							<p>Automatically play audio when earbuds are in and pause when removed</p>
+						</div>
+						<div class="toggle-switch active" data-toggle="inEarDetection">
+							<div class="toggle-thumb"></div>
+						</div>
+					</div>
+				</section>
+
+				<!-- 3. Sound Section -->
+				<section id="sound-section" class="app-section section-disabled">
+				<h3 class="section-heading">Sound</h3>
+
+
+				<div class="list-card">
+					<div class="list-card-content">
+						<h4>Hi-res mode</h4>
+						<p>Play audio in high resolution</p>
+					</div>
+					<div class="toggle-switch" data-toggle="hiRes">
+						<div class="toggle-thumb"></div>
+					</div>
+				</div>
+				<p id="hires-mode-message" class="control-feedback" role="status" aria-live="polite" hidden></p>
+
+				<div class="list-card">
+					<div class="list-card-content">
+						<h4>Game Mode</h4>
+						<p>Minimise latency for improved gaming</p>
+					</div>
+					<div class="toggle-switch" data-toggle="lowLatency">
+						<div class="toggle-thumb"></div>
+					</div>
+				</div>
+				<p id="game-mode-message" class="control-feedback" role="status" aria-live="polite" hidden></p>
+
+				<div class="list-card">
+					<div class="list-card-content">
+						<h4>Volume boost</h4>
+						<p>Increase the maximum volume for powerful sound</p>
+					</div>
+					<div class="toggle-switch" data-toggle="volBoost">
+						<div class="toggle-thumb"></div>
+					</div>
+				</div>
+				<p id="vol-boost-message" class="control-feedback" role="status" aria-live="polite" hidden></p>
+
+				<div class="list-card">
+					<div class="list-card-content">
+						<h4>Spatial audio (Host-Processed)</h4>
+						<p>Hardware-honest: 3D audio is processed by Windows Sonic/Dolby Atmos or Android Dolby engine, not earbud DSP.</p>
+					</div>
+					<button id="openSpatialSettingsBtn" class="spatial-settings-btn">
+						Configure OS Audio ↗
+					</button>
+				</div>
+				<p id="spatial-audio-message" class="control-feedback" role="status" aria-live="polite" hidden></p>
+			</section>
+
+
+			<!-- 3. Equaliser Section -->
+			<section id="equaliser-section" class="app-section section-disabled">
+				<h3 class="section-heading">Equaliser</h3>
+
+				<div class="control-title">Factory Presets</div>
+				<div class="eq-preset-grid" id="eqPresetSelector">
+					<button class="eq-preset-btn active" data-preset="Balanced">Balanced</button>
+					<button class="eq-preset-btn" data-preset="Bass boost">Bass boost</button>
+					<button class="eq-preset-btn" data-preset="Brilliant treble">Brilliant treble</button>
+					<button class="eq-preset-btn" data-preset="Vocal boost">Vocal boost</button>
+				</div>
+
+				<!-- Custom User Profiles Section -->
+				<div class="eq-custom-profiles-header">
+					<div class="control-title" style="margin-bottom: 0;">Custom Profiles</div>
+					<button class="eq-add-profile-btn" id="eqAddProfileBtn" type="button" title="Save current EQ as a new profile">
+						<span>➕</span>
+						<span>Save as Profile</span>
+					</button>
+				</div>
+				<div class="eq-custom-profiles-grid" id="eqCustomProfilesContainer"></div>
+
+				<!-- Macro Quick Sliders -->
+				<div class="eq-macro-box" id="eqMacroBox">
+					<div class="macro-slider-row">
+						<div class="macro-label-row">
+							<span>Bass</span>
+							<strong id="eqMacroBassVal">0.0 dB</strong>
+						</div>
+						<input type="range" min="-3" max="3" step="0.5" value="0" class="eq-range-input" id="eqMacroBass">
+					</div>
+					<div class="macro-slider-row">
+						<div class="macro-label-row">
+							<span>Treble</span>
+							<strong id="eqMacroTrebleVal">0.0 dB</strong>
+						</div>
+						<input type="range" min="-3" max="3" step="0.5" value="0" class="eq-range-input" id="eqMacroTreble">
+					</div>
+				</div>
+
+				<div class="control-title">10-Band Manual Control</div>
+				<div class="eq-visualizer-box">
+					<div class="eq-header-tools">
+						<span class="eq-active-profile-title" id="eqActiveProfileTitle">Balanced (Flat)</span>
+						<button class="reset-link" id="resetEqBtn">Reset to Flat</button>
+					</div>
+
+					<div class="eq-bars-row" id="eqBarsRow">
+						<div class="eq-axis-line"></div>
+						<!-- 10 Frequency Band Sliders Generated Dynamically -->
+					</div>
+
+					<div class="eq-freq-labels" id="eqFreqLabels">
+						<span>32</span>
+						<span>64</span>
+						<span>125</span>
+						<span>250</span>
+						<span>500</span>
+						<span>1k</span>
+						<span>2k</span>
+						<span>4k</span>
+						<span>8k</span>
+						<span>16k</span>
+					</div>
+				</div>
+
+				<!-- Save Profile Modal Dialog -->
+				<div class="eq-save-dialog-backdrop" id="eqSaveDialogBackdrop" hidden style="display: none;">
+					<div class="eq-save-dialog-card">
+						<h4 class="eq-save-dialog-title">Save EQ Profile</h4>
+						<p class="eq-save-dialog-desc">Give your custom 10-band equalizer curve a name:</p>
+						<input type="text" id="eqNewProfileNameInput" class="eq-profile-text-input" placeholder="e.g. Bass Punch, Gaming, Rock" maxlength="20" autocomplete="off" />
+						<div class="eq-save-dialog-actions">
+							<button type="button" class="eq-dialog-btn cancel" id="eqSaveDialogCancelBtn">Cancel</button>
+							<button type="button" class="eq-dialog-btn save" id="eqSaveDialogConfirmBtn">Save Profile</button>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- 4. Gestures Section -->
+			<section id="gestures-section" class="app-section section-disabled">
+				<h3 class="section-heading">Gestures</h3>
+
+				<div class="earbud-single-view">
+					<img id="earbudView" class="bud-shape" alt="Earbud View">
+				</div>
+
+				<div class="ear-tab-group" id="earTabGroup"></div>
+
+				<div id="gestureList"></div>
+			</section>
+
+			<!-- 5. Ring My Earbuds Section -->
+			<section id="ring-section" class="app-section section-disabled">
+				<h3 class="section-heading">Ring my earbuds</h3>
+				<div class="ring-device-badge">
+					<span id="ringDeviceName">moto buds</span>
+					<span id="ringBatteryStatus">Left --% Right --%</span>
+				</div>
+
+				<div class="ring-buds-row">
+					<!-- Left Bud Ring Unit -->
+					<div class="ring-bud-unit">
+						<div class="ring-bud-graphic-wrapper" id="ringLeftHaloWrapper">
+							<img src="./assets/buds.webp" alt="Left Earbud" class="modal-bud-img">
+							<div class="ear-indicator-disc">L</div>
+						</div>
+						<button class="ring-action-btn" id="ringLeftBtn">
+							<span class="ring-icon">🔔</span>
+							<span id="ringLeftBtnText">Ring left</span>
+						</button>
+					</div>
+
+					<!-- Right Bud Ring Unit -->
+					<div class="ring-bud-unit">
+						<div class="ring-bud-graphic-wrapper" id="ringRightHaloWrapper">
+							<img src="./assets/buds.webp" alt="Right Earbud" class="modal-bud-img flipped-right">
+							<div class="ear-indicator-disc">R</div>
+						</div>
+						<button class="ring-action-btn" id="ringRightBtn">
+							<span class="ring-icon">🔔</span>
+							<span id="ringRightBtnText">Ring right</span>
+						</button>
+					</div>
+				</div>
+
+				<div class="ring-safety-warning">
+					<span class="warning-icon">ⓘ</span>
+					<p>To protect your hearing, don't use this feature while wearing your earbuds</p>
+				</div>
+			</section>
+
+			<!-- 6. Fit Test Section -->
+			<section id="fit-section" class="app-section section-disabled">
+				<h3 class="section-heading">Fit test</h3>
+				<p class="fit-modal-subtitle">Ensure excellent audio quality and noise control by making sure your Moto Buds fit properly</p>
+
+				<div class="fit-buds-stage">
+					<div class="fit-bud-pod">
+						<img src="./assets/buds.webp" alt="Left Earbud" class="modal-bud-img fit-anim-left" id="fitLeftImg">
+						<div class="ear-indicator-disc" id="fitLeftIndicator">L</div>
+						<span class="fit-status-badge" id="fitLeftBadge" hidden>Good fit</span>
+					</div>
+					<div class="fit-bud-pod">
+						<img src="./assets/buds.webp" alt="Right Earbud" class="modal-bud-img fit-anim-right flipped-right" id="fitRightImg">
+						<div class="ear-indicator-disc" id="fitRightIndicator">R</div>
+						<span class="fit-status-badge" id="fitRightBadge" hidden>Good fit</span>
+					</div>
+				</div>
+
+				<div class="fit-instruction-box" id="fitInstructionBox">
+					<p id="fitInstructionText">Keep both earbuds inserted</p>
+				</div>
+
+				<div class="fit-modal-actions">
+					<button class="btn btn-primary fit-start-btn" id="startFitTestBtn">Start test</button>
+				</div>
+			</section>
+			</div>
+		</main>
+
+		<!-- Bottom Sheet Modal for Gestures Config -->
+		<div class="sheet-overlay" id="gestureBottomSheet">
+				<div class="sheet-container">
+					<h3 class="sheet-title" id="sheetTargetTitle">Double tap on left</h3>
+					<p class="sheet-subtitle">Double-tapping will always answer/end a call</p>
+
+					<div class="sheet-options" id="sheetOptionsGroup">
+						<div class="radio-item" data-val="Play/Pause">
+							<div class="custom-radio"></div>
+							<span>Play/Pause</span>
+						</div>
+						<div class="radio-item" data-val="Next">
+							<div class="custom-radio"></div>
+							<span>Next</span>
+						</div>
+						<div class="radio-item" data-val="Previous">
+							<div class="custom-radio"></div>
+							<span>Previous</span>
+						</div>
+						<div class="radio-item selected" data-val="Volume up">
+							<div class="custom-radio"></div>
+							<span>Volume up</span>
+						</div>
+						<div class="radio-item" data-val="Volume down">
+							<div class="custom-radio"></div>
+							<span>Volume down</span>
+						</div>
+						<div class="radio-item" data-val="None">
+							<div class="custom-radio"></div>
+							<span>None</span>
+						</div>
+					</div>
+
+					<div class="sheet-buttons">
+						<button class="sheet-btn cancel" id="sheetCancelBtn">Cancel</button>
+						<button class="sheet-btn done" id="sheetDoneBtn">Done</button>
+					</div>
+				</div>
+			</div>
+
+		<!-- Adaptive ANC Prompt Modal ("Use existing profile?") -->
+		<div class="sheet-overlay" id="adaptivePromptModal">
+			<div class="sheet-container adaptive-prompt-container">
+				<h3 class="sheet-title">Use existing profile?</h3>
+				<p class="sheet-subtitle">You've already created an adaptive hearing profile. You can use this profile now.</p>
+				<div class="adaptive-modal-actions">
+					<button class="adaptive-action-btn-primary" id="useAdaptiveProfileBtn">Use profile</button>
+					<button class="adaptive-action-btn-secondary" id="retestAdaptiveBtn">Test again</button>
+				</div>
+			</div>
+		</div>
+
+		<!-- Adaptive Testing In Progress Modal -->
+		<div class="sheet-overlay" id="adaptiveTestingModal">
+			<div class="sheet-container adaptive-testing-container">
+				<div class="testing-spinner"></div>
+				<h3 class="sheet-title">Testing in progress</h3>
+				<p class="sheet-subtitle">You may hear different noise cancellation effects</p>
+				<button class="adaptive-cancel-test-btn" id="cancelAdaptiveTestingBtn">Cancel</button>
+			</div>
+		</div>
+
+		<script type="module" src="./js/app.js"></script>
+	</body>
+</html>
