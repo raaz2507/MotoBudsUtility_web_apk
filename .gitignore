@@ -1,7 +1,34 @@
 node_modules/
+dist/
+audit.json
+*.log
+npm-debug.log*
+
+# Android / Gradle
+android/.idea/
 android/.gradle/
 android/local.properties
+android/gradle.properties
 android/**/build/
+android/.idea/runConfigurations.xml
+*.apk
+*.aab
+*.keystore
+*.jks
+
+
+
+# Python
 windows/.venv/
 __pycache__/
 *.py[cod]
+
+# IDE / OS / Env
+.vscode/
+.env
+.env.*
+.DS_Store
+Thumbs.db
+
+
+temp_working_dir/
